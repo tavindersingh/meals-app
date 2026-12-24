@@ -7,26 +7,31 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 
 @Composable
 fun CategoryListItem() {
     Column(
-        modifier = Modifier.padding(end = 6.dp),
+        modifier = Modifier.padding(end = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
             modifier = Modifier
-                .width(100.dp)
-                .height(100.dp)
+                .width(80.dp)
+                .height(80.dp)
                 .border(
                     width = 1.dp,
                     color = Color.Black,
@@ -35,6 +40,7 @@ fun CategoryListItem() {
                     )
                 )
                 .padding(4.dp)
+                .clip(CircleShape)
         ) {
             AsyncImage(
                 model = "https://www.themealdb.com/images/category/dessert.png",
@@ -45,6 +51,11 @@ fun CategoryListItem() {
         Spacer(
             modifier = Modifier.height(5.dp)
         )
-        Text("Dessert")
+        Text(
+            "Dessert", style = TextStyle(
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 18.sp,
+            )
+        )
     }
 }

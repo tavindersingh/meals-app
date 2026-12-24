@@ -1,0 +1,26 @@
+package com.codedhaara.mealsapp.data.datasource
+
+import com.codedhaara.mealsapp.data.models.CategoriesListResponse
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import retrofit2.http.GET
+
+interface MealsApiService {
+    @GET("categories.php")
+    suspend fun getCategories(): CategoriesListResponse
+}
+
+
+object RetrofitClient {
+    private val json = Json { ignoreUnknownKeys = true }
+
+    val api: MealsApiService by lazy {
+        Retrofit.Builder()
+            .baseUrl("https://www.themealdb.com/api/json/v1/1/")
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .build()
+            .create(MealsApiService::class.java)
+    }
+}

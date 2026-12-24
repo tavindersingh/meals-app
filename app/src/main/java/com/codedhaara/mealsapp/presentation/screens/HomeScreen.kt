@@ -12,11 +12,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.codedhaara.mealsapp.presentation.viewmodels.HomeViewModel
 import com.codedhaara.mealsapp.presentation.widgets.CategoryListItem
 
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+    viewModel: HomeViewModel = viewModel()
+) {
     val categoriesList: List<String> = listOf(
         "Dessert",
         "Dessert",
