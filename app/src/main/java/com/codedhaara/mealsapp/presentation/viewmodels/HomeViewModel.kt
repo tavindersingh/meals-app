@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.codedhaara.mealsapp.data.datasource.RetrofitClient
 import com.codedhaara.mealsapp.domain.entity.Category
+import com.codedhaara.mealsapp.domain.entity.Country
 import com.codedhaara.mealsapp.domain.repository.MealsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,7 +14,8 @@ import kotlinx.coroutines.launch
 
 data class HomeUiState(
     val isLoading: Boolean = false,
-    val categories: List<Category> = emptyList()
+    val categories: List<Category> = emptyList(),
+    val countries: List<Country> = emptyList(),
 )
 
 class HomeViewModel(
@@ -51,4 +53,17 @@ class HomeViewModel(
             }
         }
     }
+
+    fun getCountries() {
+        viewModelScope.launch {
+            val countries = mealsRepository.getCountries()
+            _uiState.update { state ->
+                state.copy(
+                    countries = countries
+                )
+            }
+
+        }
+    }
 }
+

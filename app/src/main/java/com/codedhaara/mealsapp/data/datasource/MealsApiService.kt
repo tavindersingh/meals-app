@@ -1,6 +1,7 @@
 package com.codedhaara.mealsapp.data.datasource
 
 import com.codedhaara.mealsapp.data.models.CategoriesListResponse
+import com.codedhaara.mealsapp.data.models.CountriesListResponse
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
@@ -10,6 +11,9 @@ import retrofit2.http.GET
 interface MealsApiService {
     @GET("categories.php")
     suspend fun getCategories(): CategoriesListResponse
+
+    @GET("list.php?a=list")
+    suspend fun getCountries() : CountriesListResponse
 }
 
 

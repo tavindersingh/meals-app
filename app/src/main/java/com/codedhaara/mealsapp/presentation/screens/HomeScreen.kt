@@ -10,43 +10,51 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.codedhaara.mealsapp.presentation.viewmodels.HomeViewModel
 import com.codedhaara.mealsapp.presentation.widgets.CategoryListItem
+import com.codedhaara.mealsapp.presentation.widgets.CountryListItem
 
 
 @Composable
 fun HomeScreen(
+    modifier : Modifier,
     viewModel: HomeViewModel = viewModel()
 ) {
-    val categoriesList: List<String> = listOf(
-        "Dessert",
-        "Dessert",
-        "Dessert",
-        "Dessert",
-        "Dessert",
-        "Dessert",
-        "Dessert",
-        "Dessert",
-        "Dessert",
-        "Dessert",
-    )
-    Scaffold { innerPadding ->
+    val categoriesList = viewModel.uiState.collectAsState().value.categories
+    val countryList = viewModel.uiState.collectAsState().value.countries
+
         Column(
-            modifier = Modifier
-                .padding(innerPadding)
+            modifier = modifier
                 .fillMaxSize()
                 .padding(18.dp)
         ) {
             Text("Categories")
 
-            LazyRow {
+            LazyRow (modifier = Modifier.padding(bottom = 20.dp)) {
                 items(categoriesList) {
-                    CategoryListItem()
+                    CategoryListItem(
+                        thumbnail =it.strCategoryThumb ,
+                        categoryTitle = it.strCategory,
+                        description = it.strCategoryDescription,
+                    )
                 }
             }
-        }
+
+            Text("Meals by Country",
+                fontWeight = FontWeight.Bold,
+                fontSize = 25.sp,
+                lineHeight = 23.sp,
+            )
+            LazyRow(){
+                items(countryList){
+                    CountryListItem(modifier = Modifier.padding(horizontal = 10.dp),it.strCountry)
+                }
+            }
     }
 }
