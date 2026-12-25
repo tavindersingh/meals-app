@@ -23,7 +23,11 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 
 @Composable
-fun CategoryListItem() {
+fun CategoryListItem(
+    thumbnail :String ,
+    categoryTitle: String,
+    description: String
+) {
     Column(
         modifier = Modifier.padding(end = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -43,16 +47,15 @@ fun CategoryListItem() {
                 .clip(CircleShape)
         ) {
             AsyncImage(
-                model = "https://www.themealdb.com/images/category/dessert.png",
-                contentDescription = "Dessert",
+                model = thumbnail,
+                contentDescription = description,
                 contentScale = ContentScale.Crop
             )
         }
         Spacer(
             modifier = Modifier.height(5.dp)
         )
-        Text(
-            "Dessert", style = TextStyle(
+        Text(text =categoryTitle, style = TextStyle(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 18.sp,
             )

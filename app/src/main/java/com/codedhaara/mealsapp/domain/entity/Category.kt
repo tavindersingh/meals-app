@@ -9,4 +9,3 @@ data class Category(
     val strCategoryThumb: String,
     val strCategoryDescription: String,
 )
-
