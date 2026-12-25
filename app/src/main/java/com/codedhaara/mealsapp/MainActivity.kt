@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.codedhaara.mealsapp.navigation.AppNavHost
 import com.codedhaara.mealsapp.presentation.screens.HomeScreen
 import com.codedhaara.mealsapp.ui.theme.MealsAppTheme
 
@@ -41,7 +42,8 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     topBar = { AppTopBar() },
                 ) { innerPadding ->
-                    HomeScreen(modifier = Modifier.padding(innerPadding))
+                    AppNavHost(modifier = Modifier.padding(innerPadding))
+//                    HomeScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }

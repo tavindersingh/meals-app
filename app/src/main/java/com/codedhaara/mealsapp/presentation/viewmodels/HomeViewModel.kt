@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.codedhaara.mealsapp.data.datasource.RetrofitClient
 import com.codedhaara.mealsapp.domain.entity.Category
 import com.codedhaara.mealsapp.domain.entity.Country
+import com.codedhaara.mealsapp.domain.entity.Meal
 import com.codedhaara.mealsapp.domain.repository.MealsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,6 +17,7 @@ data class HomeUiState(
     val isLoading: Boolean = false,
     val categories: List<Category> = emptyList(),
     val countries: List<Country> = emptyList(),
+    val mealsByCountry : List<Meal> = emptyList(),
 )
 
 class HomeViewModel(
@@ -33,6 +35,8 @@ class HomeViewModel(
         }
 
         getCategories()
+        getCountries()
+        getMealsByCountry()
 
         _uiState.update { state ->
             state.copy(
@@ -57,12 +61,24 @@ class HomeViewModel(
     fun getCountries() {
         viewModelScope.launch {
             val countries = mealsRepository.getCountries()
+            //set priority of countries here , sort country by priority
             _uiState.update { state ->
                 state.copy(
                     countries = countries
                 )
             }
 
+        }
+    }
+
+    fun getMealsByCountry(country: String = "Japan"){
+        viewModelScope.launch {
+             val meals = mealsRepository.getMealsByCountry(country)
+            _uiState.update { state ->
+                state.copy(
+                    mealsByCountry = meals
+                )
+            }
         }
     }
 }

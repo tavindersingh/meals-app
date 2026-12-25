@@ -7,4 +7,5 @@ import kotlinx.serialization.Serializable
 data class Country(
         val strArea : String,
         val strCountry: String,
+        //set priority for the countries
 )
