@@ -2,6 +2,7 @@ package com.codedhaara.mealsapp.presentation.widgets
 
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -11,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.codedhaara.mealsapp.domain.entity.Meal
+import com.codedhaara.mealsapp.presentation.screens.rememberShimmerBrush
 
 @Composable
 fun MealByCountryItem(
@@ -19,8 +21,11 @@ fun MealByCountryItem(
     onClickMeal: () -> Unit,
     index: String,
     sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
+    animatedVisibilityScope: AnimatedVisibilityScope,
+    loadingStatus: Boolean,
+
 ) {
+    val brush = rememberShimmerBrush()
     with(sharedTransitionScope) {
         Column(
             modifier = modifier
@@ -29,7 +34,7 @@ fun MealByCountryItem(
         ) {
             AsyncImage(
                 model = meal.strMealThumb, contentDescription = null,
-                modifier = Modifier.sharedElement(
+                modifier = if(loadingStatus) Modifier.background(brush) else Modifier.sharedElement(
                     sharedTransitionScope.rememberSharedContentState(key = "image-$index"),
                     animatedVisibilityScope = animatedVisibilityScope
                 )

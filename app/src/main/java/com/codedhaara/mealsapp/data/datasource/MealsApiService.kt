@@ -23,16 +23,3 @@ interface MealsApiService {
     @GET("lookup.php")
     suspend fun getMealById(@Query(value= "i") id : String) : MealsListResponse
 }
-
-
-object RetrofitClient {
-    private val json = Json { ignoreUnknownKeys = true }
-
-    val api: MealsApiService by lazy {
-        Retrofit.Builder()
-            .baseUrl("https://www.themealdb.com/api/json/v1/1/")
-            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
-            .build()
-            .create(MealsApiService::class.java)
-    }
-}

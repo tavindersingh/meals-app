@@ -1,29 +1,26 @@
 package com.codedhaara.mealsapp.domain.repository
 
-import com.codedhaara.mealsapp.data.datasource.RetrofitClient
+import com.codedhaara.mealsapp.data.datasource.MealsApiService
 import com.codedhaara.mealsapp.domain.entity.Category
 import com.codedhaara.mealsapp.domain.entity.Country
 import com.codedhaara.mealsapp.domain.entity.Meal
+import javax.inject.Inject
 
-class MealsRepository(
-    private val apiClient: RetrofitClient
+class MealsRepository @Inject constructor(
+    private val apiService: MealsApiService
 ) {
     suspend fun getCategories(): List<Category> {
-        return apiClient.api.getCategories().categories
+        return apiService.getCategories().categories
     }
     suspend fun getCountries() : List<Country> {
-        return apiClient.api.getCountries().countries
+        return apiService.getCountries().countries
     }
-
-
     suspend fun getMealsByCountry(
         country: String
     ): List<Meal> {
-        return apiClient.api.getMealsByCountry(country).meals
+        return apiService.getMealsByCountry(country).meals
     }
-
     suspend fun getMealsById(Id: String): Meal{
-        return apiClient.api.getMealById(Id).meals.first()
+        return apiService.getMealById(Id).meals.first()
     }
-
 }

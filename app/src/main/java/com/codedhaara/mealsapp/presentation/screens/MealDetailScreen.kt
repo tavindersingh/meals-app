@@ -46,6 +46,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.rememberAsyncImagePainter
+import com.codedhaara.mealsapp.domain.entity.Meal
 import com.codedhaara.mealsapp.presentation.viewmodels.MealsViewModel
 import com.codedhaara.mealsapp.presentation.widgets.TagListItem
 
@@ -75,11 +76,9 @@ fun MealDetailScreen(
                 MealsTopBar(
                     modifier = modifier,
                     scrollBehavior = scrollBehavior,
-                    mealName = currentMeal.strMeal,
-                    mealImg = currentMeal.strMealThumb,
                     sharedTransitionScope = sharedTransitionScope,
                     animatedVisibilityScope = animatedVisibilityScope,
-                    mealId = meal.idMeal,
+                    meal = meal
                 )
             }
         ) { innerPadding ->
@@ -166,14 +165,12 @@ fun MealDetailScreen(
 fun MealsTopBar(
     modifier: Modifier = Modifier,
     scrollBehavior: TopAppBarScrollBehavior,
-    mealId: String,
-    mealName: String,
-    mealImg: String,
+    meal: Meal,
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {
     val fraction = scrollBehavior.state.collapsedFraction
-    val painter = rememberAsyncImagePainter(model = mealImg)
+    val painter = rememberAsyncImagePainter(model = meal.strMealThumb)
 
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val barHeight = lerp(220.dp, 64.dp + statusBarHeight, fraction)
@@ -189,7 +186,7 @@ fun MealsTopBar(
                 null,
                 Modifier
                     .sharedElement(
-                        sharedTransitionScope.rememberSharedContentState(key = "image-$mealId"),
+                        sharedTransitionScope.rememberSharedContentState(key = "image-${meal.idMeal}"),
                         animatedVisibilityScope = animatedVisibilityScope
                     )
                     .fillMaxSize()
@@ -197,7 +194,7 @@ fun MealsTopBar(
                 contentScale = ContentScale.FillWidth
             )
             LargeTopAppBar(
-                title = { Text(mealName) },
+                title = { Text(meal.strMeal) },
                 colors = TopAppBarDefaults.topAppBarColors(Color.Transparent),
                 scrollBehavior = scrollBehavior
             )
