@@ -12,15 +12,18 @@ class MealsRepository @Inject constructor(
     suspend fun getCategories(): List<Category> {
         return apiService.getCategories().categories
     }
-    suspend fun getCountries() : List<Country> {
+
+    suspend fun getCountries(): List<Country> {
         return apiService.getCountries().countries
     }
+
     suspend fun getMealsByCountry(
         country: String
     ): List<Meal> {
         return apiService.getMealsByCountry(country).meals
     }
-    suspend fun getMealsById(Id: String): Meal{
+
+    suspend fun getMealsById(Id: String): Meal {
         return apiService.getMealById(Id).meals.first()
     }
 }

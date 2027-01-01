@@ -8,7 +8,6 @@ import com.codedhaara.mealsapp.domain.entity.Meal
 import com.codedhaara.mealsapp.domain.repository.MealsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,17 +22,18 @@ data class HomeUiState(
     val countries: List<Country> = emptyList(),
     val mealsByCountry: List<Meal> = emptyList(),
 )
+
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val mealsRepository : MealsRepository
+    private val mealsRepository: MealsRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState(isLoading = true))
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
-init {
-    loadHome()
-}
+    init {
+        loadHome()
+    }
 
     fun loadHome() {
         viewModelScope.launch {
@@ -47,7 +47,7 @@ init {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-              //  _uiState.update { it.copy(errorMessage = "Couldn't load meals. Please try again.") }
+                //  _uiState.update { it.copy(errorMessage = "Couldn't load meals. Please try again.") }
             } finally {
                 _uiState.update { it.copy(isLoading = false) }
             }
@@ -71,7 +71,7 @@ init {
 
     fun getCountries() {
         viewModelScope.launch {
-        //    delay(3000.milliseconds)
+            //    delay(3000.milliseconds)
             try {
                 val countries = mealsRepository.getCountries()
                 _uiState.update { state ->
@@ -79,13 +79,14 @@ init {
                         countries = countries
                     )
                 }
-            } catch (e: Exception) { }
+            } catch (e: Exception) {
+            }
         }
     }
 
     fun getMealsByCountry(country: String = "Japan") {
         viewModelScope.launch {
-          // delay(5000.milliseconds)
+            // delay(5000.milliseconds)
             try {
                 val meals = mealsRepository.getMealsByCountry(country)
                 _uiState.update { state ->

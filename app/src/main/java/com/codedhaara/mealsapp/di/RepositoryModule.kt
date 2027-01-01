@@ -2,7 +2,6 @@ package com.codedhaara.mealsapp.di
 
 
 import com.codedhaara.mealsapp.data.datasource.MealsApiService
-import com.codedhaara.mealsapp.domain.entity.Meal
 import com.codedhaara.mealsapp.domain.repository.MealsRepository
 import dagger.Module
 import dagger.Provides
@@ -15,8 +14,8 @@ object RespositoryModule {
 
     @Provides
     fun provideMealRespository(
-    apiService : MealsApiService
+        apiService: MealsApiService
     ): MealsRepository {
-      return MealsRepository(apiService)
+        return MealsRepository(apiService)
     }
 }
